@@ -15,3 +15,6 @@ GitHub will provide the public website address after deployment.
 
 ## Festive background
 The ZIP includes `festive-background.png`. Keep this file in the same folder as `index.html` when uploading to GitHub.
+
+## Updated checklist
+This edition adds Moloko, Maslo slivocnoe, and Maslo podsolnecnoe (esli malo) to the first section.
