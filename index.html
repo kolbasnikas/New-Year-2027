@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b15">
+  <meta name="description" content="Novij God grocery checklist">
+  <title>Novij God</title>
+  <style>
+    :root{--bg:#061711;--panel:#0d281e;--panel2:#123528;--line:#295440;--gold:#ffd56a;--red:#ff6b6b;--green:#57d995;--text:#f7fff9;--muted:#a9c1b6}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background-color:var(--bg);background-image:linear-gradient(rgba(2,18,12,.38),rgba(2,18,12,.54)),url("festive-background.png");background-size:cover;background-position:center top;background-attachment:fixed;line-height:1.45}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:27px 27px}
+    .page{position:relative;width:min(920px,100%);margin:auto;padding:28px 16px 70px}.hero{text-align:center;padding:32px 12px 26px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-size:.77rem}.hero h1{margin:8px 0 5px;font-family:Georgia,serif;font-size:clamp(3.2rem,11vw,6.6rem);line-height:.95;color:var(--gold);text-shadow:0 4px 24px #000}.hero p{margin:14px auto 0;color:var(--muted);max-width:560px}.sparkle{font-size:1.6rem;letter-spacing:.5rem}
+    .dashboard{position:sticky;top:10px;z-index:5;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-bottom:20px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(9,31,23,.93);backdrop-filter:blur(12px);box-shadow:0 12px 35px #0005}.progress-text{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.88rem;margin-bottom:7px}.progress{height:11px;background:#04100c;border-radius:20px;overflow:hidden}.progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .25s ease}.reset{border:0;border-radius:12px;padding:10px 13px;background:#244737;color:#fff;font-weight:700;cursor:pointer}.reset:hover{background:#315c48}.section{margin:17px 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(150deg,rgba(18,53,40,.96),rgba(8,30,22,.96));box-shadow:0 12px 28px #0003}.section-title{display:flex;align-items:center;gap:13px;margin:0;padding:17px 19px;border-bottom:1px solid var(--line);font-size:1.15rem;color:#ffe7a2}.number{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:var(--gold);color:#18251e;font-weight:900}.list{list-style:none;padding:7px 16px 12px;margin:0}.item{display:flex;align-items:flex-start;gap:12px;padding:11px 3px;border-bottom:1px solid rgba(71,112,91,.38)}.item:last-child{border-bottom:0}.item input{position:absolute;opacity:0;pointer-events:none}.box{display:grid;place-items:center;flex:0 0 24px;height:24px;margin-top:1px;border:2px solid #6f9c87;border-radius:7px;transition:.18s}.box:after{content:"✓";opacity:0;color:#092117;font-weight:950;transform:scale(.4);transition:.18s}.item label{display:flex;align-items:flex-start;gap:12px;width:100%;cursor:pointer;color:#f5fff8}.item input:focus-visible+.box{outline:3px solid #fff;outline-offset:3px}.item.checked label{color:#789286;text-decoration:line-through}.item.checked .box{background:var(--green);border-color:var(--green)}.item.checked .box:after{opacity:1;transform:scale(1)}
+    .weeks{padding:10px 16px 16px}.week{margin:10px 0;border:1px solid #315b48;border-radius:15px;overflow:hidden;background:#0a2118}.week h3{margin:0;padding:11px 14px;background:#163b2c;color:var(--gold);font-size:1rem}.week .list{padding-top:2px;padding-bottom:5px}.footer{text-align:center;padding:35px 12px 0}.footer strong{display:block;font:700 clamp(1.7rem,6vw,3rem) Georgia,serif;color:var(--gold)}.footer span{color:var(--muted)}
+    @media(max-width:520px){.page{padding-inline:10px}.dashboard{grid-template-columns:1fr}.reset{width:100%}.section-title{padding:15px}.list,.weeks{padding-inline:12px}.hero{padding-top:22px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="hero"><div class="sparkle" aria-hidden="true">✨ 🎄 ✨</div><div class="eyebrow">Grocery checklist</div><h1>Novij God</h1><p>Tick each item while shopping. Your progress is automatically saved on this device.</p></header>
+  <section class="dashboard" aria-label="Checklist progress"><div><div class="progress-text"><strong id="progressLabel">0 of 0 completed</strong><span id="percent">0%</span></div><div class="progress" aria-hidden="true"><span id="progressBar"></span></div></div><button class="reset" id="resetButton" type="button">Reset checklist</button></section>
+  <div id="checklist"></div>
+  <footer class="footer"><strong>The End and Happy New Year!</strong><span>🎆 S Novym Godom! 🎆</span></footer>
+</main>
+<script>
+const groups=[
+ {title:'Miasnoj salat / Lososia pod shuboj',items:['kartoshka (10 kg)','ogurcy solionije (bolshaja tara)','Jaica (2 korobki)','Morkov (3-4 shtuki)','Luk (15 shtuk) + pojdiot i na miaso ese','Goroshek','Kolbasa (v Maxime 3-4 shtuki)','Losos (4 shtuki)','Svekla (1 pachka)','Majonez Vilnius tradicinis (2 bolshyh plastikovyh banki)','Ukrop (dlia otvarnoj kartoshki)']},
+ {title:'Miaso i vsio dlia nego',items:['Svinina (20 shtuk, lutshe vsego is LIDL)','Syr (3 shtuki)','Pominody (4-5 shtuk)','Shashlik (Ja priedu kupliu sam)']},
+ {title:'Dopolnitelno',items:['Krasnije perciki','1 palocku kolbaski','Suhariki','Mandariny','Vinograd (po vyboru)']},
+ {title:'Sup Shiiiii',items:['Kvashenaja kopusta s tminom','Salo u tiotki miagkoe','Salo kapchionoje']},
+ {title:'Osvezhytca',items:['Gazirovanaja voda 6 shtuk','Sok 2 pachki']},
+ {title:'Alkaha',weeks:[1,2,3,4,5].map(n=>({title:n+' Nedelia',items:['Shampanskoe','Vodka','Brendi']}))}
+];
+const storageKey='novij-god-checklist-v1';
+let completed=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'));
+const root=document.getElementById('checklist');
+function itemHTML(text,id){return `<li class="item ${completed.has(id)?'checked':''}" data-id="${id}"><input id="${id}" type="checkbox" ${completed.has(id)?'checked':''}><span class="box" aria-hidden="true"></span><label for="${id}">${text}</label></li>`}
+function render(){root.innerHTML=groups.map((g,gi)=>{let inside=g.items?`<ul class="list">${g.items.map((x,ii)=>itemHTML(x,`g${gi}i${ii}`)).join('')}</ul>`:`<div class="weeks">${g.weeks.map((w,wi)=>`<section class="week"><h3>${w.title}</h3><ul class="list">${w.items.map((x,ii)=>itemHTML(x,`g${gi}w${wi}i${ii}`)).join('')}</ul></section>`).join('')}</div>`;return `<section class="section"><h2 class="section-title"><span class="number">${gi+1}</span>${g.title}</h2>${inside}</section>`}).join('');root.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>toggle(input)));updateProgress()}
+function toggle(input){const row=input.closest('.item'),id=row.dataset.id;if(input.checked){completed.add(id);row.classList.add('checked')}else{completed.delete(id);row.classList.remove('checked')}localStorage.setItem(storageKey,JSON.stringify([...completed]));updateProgress()}
+function updateProgress(){const total=root.querySelectorAll('.item').length,done=completed.size,pct=total?Math.round(done/total*100):0;document.getElementById('progressLabel').textContent=`${done} of ${total} completed`;document.getElementById('percent').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%'}
+document.getElementById('resetButton').addEventListener('click',()=>{if(confirm('Reset all checked items?')){completed.clear();localStorage.removeItem(storageKey);render()}});render();
+</script>
+</body>
+</html>
